@@ -1,0 +1,17 @@
+<h2>Ma liste de tâches</h2>
+
+@if (tasks.length === 0) {
+  <p>Aucune tâche pour l'instant</p>
+} @else {
+  @for (task of tasks; track task.id) {
+    <div>
+      <h3 [style.color]="task.id | taskColor">
+        {{ task.title | uppercase }}
+      </h3>
+
+      <p>
+        Date limite : {{ task.dueDate | date:'dd/MM/yyyy' }}
+      </p>
+    </div>
+  }
+}
