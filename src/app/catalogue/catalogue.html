@@ -1,0 +1,13 @@
+<h2>Catalogue</h2>
+
+<p>Panier : {{ cartCount() }} produit(s)</p>
+<p>Total : {{ cartTotal() | currency:'MAD' }}</p>
+
+<div class="list">
+  @for (p of products(); track p.id) {
+    <app-product-card
+      [product]="p"
+      (addToCart)="addToCart($event)">
+    </app-product-card>
+  }
+</div>

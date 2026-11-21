@@ -1,6 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { TaskColorPipe } from '../pipes/task-color-pipe';
+
+export interface Task {
+  id: number;
+  title: string;
+  dueDate: string;
+}
 
 @Component({
   selector: 'app-task-list',
@@ -11,22 +17,24 @@ import { TaskColorPipe } from '../pipes/task-color-pipe';
 })
 export class TaskList {
 
-  tasks: { id: number, title: string, dueDate: string }[] = [
-    {
-      id: 1,
-      title: 'Lire le cours Angular',
-      dueDate: '2026-11-15'
-    },
-    {
-      id: 2,
-      title: 'Installer le CLI',
-      dueDate: '2026-11-16'
-    },
-    {
-      id: 3,
-      title: 'Créer TaskFlow',
-      dueDate: '2026-11-17'
-    }
-  ];
+  tasks = signal<Task[]>([]);
 
+  count = computed(() => this.tasks().length);
+
+  add(task?: Task) {
+    const items = this.tasks();
+    const newTask: Task = task ?? {
+      id: items.length ? Math.max(...items.map(t => t.id)) + 1 : 1,
+      title: `Nouvelle tâche ${items.length + 1}`,
+      dueDate: new Date().toISOString().slice(0, 10)
+    };
+
+    // update : la nouvelle liste dépend de l'ancienne
+    this.tasks.update(list => [...list, newTask]);
+  }
+
+  clear() {
+    // set : on remplace directement par un tableau vide
+    this.tasks.set([]);
+  }
 }

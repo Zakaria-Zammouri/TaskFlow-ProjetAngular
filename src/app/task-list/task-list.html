@@ -1,9 +1,14 @@
 <h2>Ma liste de tâches</h2>
 
-@if (tasks.length === 0) {
+<p>{{ count() }} tâche(s)</p>
+
+<button (click)="add()">Ajouter une tâche</button>
+<button (click)="clear()" [disabled]="count() === 0">Vider la liste</button>
+
+@if (count() === 0) {
   <p>Aucune tâche pour l'instant</p>
 } @else {
-  @for (task of tasks; track task.id) {
+  @for (task of tasks(); track task.id) {
     <div>
       <h3 [style.color]="task.id | taskColor">
         {{ task.title | uppercase }}

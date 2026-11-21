@@ -3,10 +3,11 @@ import { Component } from '@angular/core';
 import { Home } from './home/home';
 import { About } from './about/about';
 import { TaskList } from './task-list/task-list';
+import { Catalogue } from './catalogue/catalogue';
 
 @Component({
   selector: 'app-root',
-  imports: [Home, About, TaskList],
+  imports: [Home, About, TaskList, Catalogue],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
