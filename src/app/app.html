@@ -1,31 +1,33 @@
+<app-app-header></app-app-header>
 
-<header>
-  <h1>{{ title }}</h1>
+<main class="page-content">
 
-  <button (click)="rename()">Renommer</button>
+  <section id="tasks">
+    <app-task-list></app-task-list>
+  </section>
 
-  <button [disabled]="!canDelete">
-    Supprimer
-  </button>
-</header>
+  <section id="catalogue">
+    <app-catalogue></app-catalogue>
+  </section>
 
-<app-task-list></app-task-list>
+</main>
 
-<app-catalogue></app-catalogue>
+<footer id="footer" class="footer">
 
-<aside>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-</aside>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="footer-logo">T</span>
+      <span class="footer-name">TaskFlow</span>
+    </div>
 
-<section id="home">
-  <app-home></app-home>
-</section>
+    <p class="footer-text">
+      Organisez vos tâches et simplifiez votre quotidien.
+    </p>
+  </div>
 
-<section id="about">
-  <app-about></app-about>
-</section>
+  <div class="footer-bottom">
+    <p>Developed by Zakaria © 2027</p>
+    <a href="#home">Retour en haut ↑</a>
+  </div>
 
-<footer>
-  Developed by Zakaria @2027
 </footer>

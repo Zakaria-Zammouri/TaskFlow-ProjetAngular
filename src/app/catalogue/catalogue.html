@@ -1,34 +1,52 @@
 
-<h2>Catalogue</h2>
+<div class="catalogue-page">
 
-<h3>Mon panier</h3>
+  <h2 class="catalogue-title">Catalogue</h2>
 
-<p>
-  Panier : {{ panier.totalItems() }} produit(s)
-</p>
+  <div class="cart-summary">
 
-<p>
-  Total : {{ panier.totalPrice() | currency:'MAD' }}
-</p>
+    
 
-<button
-  (click)="panier.clearCart()"
-  [disabled]="panier.totalItems() === 0">
+    <div class="cart-info">
+      <h3>Mon panier</h3>
 
-  Vider le panier
+      <p>
+        {{ panier.totalItems() }} produit(s)
+      </p>
 
-</button>
+      <div class="cart-total">
+        Total :
+        <strong>{{ panier.totalPrice() | currency:'MAD' }}</strong>
+      </div>
+    </div>
 
-<hr>
+    <button
+      class="clear-button"
+      (click)="panier.clearCart()"
+      [disabled]="panier.totalItems() === 0">
 
-<div class="list">
+      Vider le panier
 
-  @for (p of products(); track p.id) {
+    </button>
 
-    <app-product-card
-      [product]="p">
-    </app-product-card>
+  </div>
 
-  }
+  <div class="products-section">
+
+    <h3 class="products-title">Nos produits</h3>
+
+    <div class="list">
+
+      @for (p of products(); track p.id) {
+
+        <app-product-card
+          [product]="p">
+        </app-product-card>
+
+      }
+
+    </div>
+
+  </div>
 
 </div>

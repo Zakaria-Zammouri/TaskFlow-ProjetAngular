@@ -1,13 +1,14 @@
+
 import { Component } from '@angular/core';
+import { AppHeader } from './app-header/app-header';
 import { TaskList } from './task-list/task-list';
 import { Catalogue } from './catalogue/catalogue';
-import { Home } from './home/home';
-import { About } from './about/about';
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TaskList, Catalogue, Home, About],
+  imports: [AppHeader, TaskList, Catalogue],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
