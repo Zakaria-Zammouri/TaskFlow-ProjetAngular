@@ -1,6 +1,8 @@
-import { Component, input, output } from '@angular/core';
+
+import { Component, input, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Product } from '../product';
+import { Cart } from '../cart';
 
 @Component({
   selector: 'app-product-card',
@@ -11,13 +13,14 @@ import { Product } from '../product';
 })
 export class ProductCard {
 
-  // INPUT : le parent envoie le produit à afficher
+  // Recevoir le produit du catalogue
   product = input.required<Product>();
 
-  // OUTPUT : la carte prévient le parent quand on clique
-  addToCart = output<Product>();
+  // Injection du service Cart
+  private cart = inject(Cart);
 
+  // Ajouter le produit au panier
   onAdd() {
-    this.addToCart.emit(this.product());
+    this.cart.addToCart(this.product());
   }
 }

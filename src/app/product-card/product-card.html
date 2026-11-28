@@ -1,9 +1,13 @@
+
 <div class="card">
   <h3>{{ product().name }}</h3>
+
   <p>{{ product().price | currency:'MAD' }}</p>
 
   @if (product().inStock) {
-    <button (click)="onAdd()">Ajouter au panier</button>
+    <button (click)="onAdd()">
+      Ajouter au panier
+    </button>
   } @else {
     <p class="out">Rupture de stock</p>
   }

@@ -1,27 +1,10 @@
 
-h1 {
-  color: #7c3aed;
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-button {
-  padding: 10px 20px;
-  margin: 5px;
-  border: none;
-  border-radius: 6px;
-  background-color: #7c3aed;
-  color: white;
-  cursor: pointer;
-}
-
-button:disabled {
-  background-color: gray;
-  cursor: not-allowed;
-}
-
-aside {
-  padding: 15px;
-}
-
-aside a {
-  margin-right: 20px;
+app-body {
+  flex: 1;
 }
