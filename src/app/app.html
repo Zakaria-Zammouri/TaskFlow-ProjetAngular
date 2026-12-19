@@ -2,6 +2,21 @@
 
 <main class="page-content">
 
+  <section id="signup" class="signup-section">
+    <app-signup-form [(name)]="userName" (save)="onSignup($event)"></app-signup-form>
+
+    <div class="name-preview">
+      <span>Nom dans le parent :</span>
+      <strong>{{ userName() || '—' }}</strong>
+    </div>
+
+    @if (lastSignup(); as data) {
+      <p class="signup-success">
+        Formulaire reçu : <strong>{{ data.name }}</strong> ({{ data.email }})
+      </p>
+    }
+  </section>
+
   <section id="tasks">
     <app-task-list></app-task-list>
   </section>

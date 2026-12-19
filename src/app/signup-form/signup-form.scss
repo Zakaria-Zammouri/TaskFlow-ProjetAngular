@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  max-width: 520px;
+  padding: 26px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(20, 30, 60, 0.05);
+  font-family: Arial, sans-serif;
+}
+
+.form-header {
+  padding-bottom: 4px;
+}
+
+.form-header h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  color: #1e293b;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field input {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.field input::placeholder {
+  color: #94a3b8;
+}
+
+.field input:focus {
+  border-color: #635bff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.12);
+}
+
+.field input.invalid {
+  border-color: #e11d48;
+  background: #fff1f2;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: #e11d48;
+}
+
+button {
+  align-self: flex-start;
+  padding: 12px 24px;
+
+  background: linear-gradient(135deg, #635bff, #7c3aed);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(99, 91, 255, 0.25);
+}
+
+button:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .signup-form {
+    padding: 20px;
+  }
+
+  button {
+    align-self: stretch;
+  }
+}

@@ -1,0 +1,45 @@
+<form class="signup-form" (submit)="onSubmit($event)" novalidate>
+
+  <header class="form-header">
+    <h3>Créer un compte</h3>
+  </header>
+
+  <!-- Email -->
+  <div class="field">
+    <label for="signup-email">Email</label>
+
+    <input
+      id="signup-email"
+      type="email"
+      [value]="email()"
+      (input)="onEmailInput($event)"
+      placeholder="exemple@email.com"
+      [class.invalid]="emailTouched() && emailError()" />
+
+    @if (emailTouched() && emailError()) {
+      <p class="error">{{ emailError() }}</p>
+    }
+  </div>
+
+  <!-- Nom -->
+  <div class="field">
+    <label for="signup-name">Nom</label>
+
+    <input
+      id="signup-name"
+      type="text"
+      [value]="name()"
+      (input)="onNameInput($event)"
+      placeholder="Ex : Zakaria"
+      [class.invalid]="nameTouched() && nameError()" />
+
+    @if (nameTouched() && nameError()) {
+      <p class="error">{{ nameError() }}</p>
+    }
+  </div>
+
+  <button type="submit" [disabled]="!isValid()">
+    Envoyer
+  </button>
+
+</form>
