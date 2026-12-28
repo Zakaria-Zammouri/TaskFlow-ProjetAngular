@@ -4,12 +4,13 @@ import { AppHeader } from './app-header/app-header';
 import { TaskList } from './task-list/task-list';
 import { Catalogue } from './catalogue/catalogue';
 import { SignupData, SignupForm } from './signup-form/signup-form';
+import { Posts } from './posts/posts';
 
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [AppHeader, TaskList, Catalogue, SignupForm],
+  imports: [AppHeader, TaskList, Catalogue, SignupForm, Posts],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

@@ -1,0 +1,49 @@
+<section class="posts-page">
+
+  <div class="posts-header">
+    <div>
+      <h2 class="posts-title">Articles</h2>
+      <p class="posts-subtitle">Données récupérées depuis JSONPlaceholder</p>
+    </div>
+
+    <button
+      type="button"
+      class="reload-button"
+      (click)="loadPosts()"
+      [disabled]="loading()">
+      {{ loading() ? 'Chargement...' : 'Recharger' }}
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="status">Chargement des articles...</p>
+  } @else if (error()) {
+    <div class="error-box">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="loadPosts()">Réessayer</button>
+    </div>
+  } @else {
+    <div class="posts-grid">
+      @for (post of visiblePosts(); track post.id) {
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="post-id">#{{ post.id }}</span>
+            <span class="post-author">Auteur {{ post.userId }}</span>
+          </div>
+
+          <h3 class="post-title">{{ post.title }}</h3>
+          <p class="post-body">{{ post.body }}</p>
+        </article>
+      }
+    </div>
+
+    @if (visiblePosts().length < posts().length) {
+      <div class="more-row">
+        <button type="button" class="more-button" (click)="showMore()">
+          Afficher plus ({{ posts().length - visiblePosts().length }} restants)
+        </button>
+      </div>
+    }
+  }
+
+</section>
