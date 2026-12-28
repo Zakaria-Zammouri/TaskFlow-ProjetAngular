@@ -1,0 +1,31 @@
+@if (open()) {
+  <div class="modal-backdrop" (click)="onBackdropClick()">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      (click)="stopPropagation($event)">
+
+      <header class="modal-header">
+        <div class="modal-title">
+          <!-- Emplacement nommé pour le titre -->
+          <ng-content select="[modal-title]"></ng-content>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          (click)="close()"
+          aria-label="Fermer">
+          ×
+        </button>
+      </header>
+
+      <div class="modal-content">
+        <!-- Contenu projeté par défaut -->
+        <ng-content></ng-content>
+      </div>
+
+    </div>
+  </div>
+}

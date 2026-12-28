@@ -1,4 +1,4 @@
-<app-app-header></app-app-header>
+<app-app-header [taskCount]="taskCount()"></app-app-header>
 
 <main class="page-content">
 
@@ -18,7 +18,7 @@
   </section>
 
   <section id="tasks">
-    <app-task-list></app-task-list>
+    <app-task-list (countChange)="onTaskCountChange($event)"></app-task-list>
   </section>
 
   <section id="catalogue">

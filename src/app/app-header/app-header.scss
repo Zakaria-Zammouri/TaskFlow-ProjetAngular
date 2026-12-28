@@ -52,6 +52,21 @@
   color: #635bff;
 }
 
+.task-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #f0efff;
+  color: #635bff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .cart-button {
   display: flex;
   align-items: center;

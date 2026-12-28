@@ -6,10 +6,10 @@
 <button (click)="clear()" [disabled]="count() === 0">Vider la liste</button>
 
 @if (count() === 0) {
-  <p>Aucune tâche pour l'instant</p>
+  <p class="empty-state">Aucune tâche pour l'instant</p>
 } @else {
   @for (task of tasks(); track task.id) {
-    <div>
+    <div class="task-item">
       <h3 [style.color]="task.id | taskColor">
         {{ task.title | uppercase }}
       </h3>
@@ -17,6 +17,24 @@
       <p>
         Date limite : {{ task.dueDate | date:'dd/MM/yyyy' }}
       </p>
+
+      <button type="button" (click)="openDetails(task)">
+        Détails
+      </button>
+      <button type="button" class="remove-button" (click)="remove(task.id)">
+        Supprimer
+      </button>
     </div>
   }
 }
+
+<app-modal [(open)]="modalOpen">
+  @if (selectedTask(); as task) {
+    <h3 modal-title class="modal-heading">{{ task.title }}</h3>
+  }
+
+  @if (selectedTask(); as task) {
+    <p>Date limite : {{ task.dueDate | date:'dd/MM/yyyy' }}</p>
+    <p>Identifiant de la tâche : {{ task.id }}</p>
+  }
+</app-modal>

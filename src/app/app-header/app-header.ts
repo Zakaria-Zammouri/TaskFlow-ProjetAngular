@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,8 @@ import { Component } from '@angular/core';
   styleUrl: './app-header.scss',
   templateUrl: './app-header.html',
 })
-export class AppHeader {}
+export class AppHeader {
+
+  // input : nombre de tâches envoyé par le parent (App)
+  taskCount = input(0);
+}

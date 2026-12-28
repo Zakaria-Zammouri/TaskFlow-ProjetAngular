@@ -20,6 +20,13 @@ export class App {
   // Signal du parent lié au model() "name" du formulaire
   userName = signal('');
 
+  // Compteur de tâches remonté par TaskList via output()
+  taskCount = signal(0);
+
+  onTaskCountChange(count: number) {
+    this.taskCount.set(count);
+  }
+
   // Dernier formulaire reçu (pour tester l'output)
   lastSignup = signal<SignupData | null>(null);
 
